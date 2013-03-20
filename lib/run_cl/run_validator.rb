@@ -1,3 +1,5 @@
+# encoding: utf-8
+
 class RunValidator < ActiveModel::Validator
   def validate record
     options[:attributes].each do |attribute|
