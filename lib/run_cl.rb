@@ -1,4 +1,8 @@
 # encoding: utf-8
+
+require 'run_cl/run_validator'
+
+
 module RunCl
   module Run
     extend self
