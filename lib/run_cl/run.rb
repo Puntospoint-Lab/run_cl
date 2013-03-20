@@ -61,6 +61,21 @@ module Run
     end
   end
 
+  # Revisa si el run entregado es valido, el run debe incluir el digito verificador
+  def valid_run? run
+    if run
+      run_copy = run.clone
+      # run_copy = run_copy.match(/^(\d+)[^\d*](\d+)[^\d*](\d+)[^\d*](\d|k)|(\d+)[^\d*](\d|k)|(\d+k)|(\d+)$/i).to_s.gsub!(/\.|\-/, '')
+      run_copy = run_copy.match(/^(\d+)\.{1}\d{3}\.{1}\d{3}-{1}(\d|k|K)$|^(\d+)\d{6}\-{1}(\d|k|K)|^(\d+)\d{6}(\d|k|K)$/i).to_s
+      return false unless run_copy
+      run_copy = remove_format(run_copy)
+      check_run run_copy.chop, run_copy.last
+    else
+      false
+    end
+  end
+
+  private
   # Revisa si el run y digito entregado es valido
   def self.check_run run, digit
     return false if run.empty?
