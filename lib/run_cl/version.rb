@@ -1,3 +1,3 @@
 module RunCl
-  VERSION = "1.0.15"
+  VERSION = "1.0.17"
 end

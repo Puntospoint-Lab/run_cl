@@ -13,7 +13,7 @@ class RunValidator < ActiveModel::Validator
   def valid_run? record, attribute
     if run = record.send(attribute).presence
       record.send("#{attribute}=", (( run = run.match(/^(\d+)[^\d*](\d+)[^\d*](\d+)[^\d*](\d|k)|(\d+)[^\d*](\d|k)|(\d+k)|(\d+)$/i).to_s ) =~ /\.|\-/ ? run.gsub!(/\.|\-/, '') : run))
-      RunCl::Run.check_run record.send(attribute).chop, record.send(attribute).last
+      Run.check_run record.send(attribute).chop, record.send(attribute).last
     else
       false
     end
