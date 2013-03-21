@@ -23,7 +23,7 @@ At your model:
     include RunCl::ActAsRun
     has_run_cl :rut
 
-    Where 'rut' is the name of the column that stores the run.
+    Where 'rut' is the name of the column that stores the RUN.
 
 If you are using factorygirl put this in your factory:
 
@@ -34,7 +34,7 @@ If you are using factorygirl put this in your factory:
       end
     end
 
-    Where 'rut' is the name of the column that stores the run.
+    Where 'rut' is the name of the column that stores the RUN.
 
 
 If you want to check a rut:
@@ -59,20 +59,24 @@ Example of valid formats are:
     13601658-K
     13601658K
 
-If you need to generate a valid run:
+If you need to generate a valid RUN:
 
     Run.generate
 
 
-If you need to format a run:
+If you need to format a RUN:
 
     Run.format('111111111')
       ====>>  11.111.111-1
 
-If you need to remove a run format:
+If you need to remove a RUN format:
 
     Run.remove_format('11.111.111-1')
       ====>>  111111111
+
+## Assumptions
+
+    You are saving the RUN as a text
 
 ## Contributing
 
