@@ -18,7 +18,10 @@ Or install it yourself as:
 
 ## Usage
 
-TODO: Write usage instructions here
+At your model:
+
+    include RunCl::ActAsRun
+    has_run_cl :rut
 
 ## Contributing
 

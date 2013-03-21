@@ -28,9 +28,11 @@ module Run
   def self.for model, attribute, randomize=true
     valid_rut = randomize ? self.generate : '111111111'
 
-    if ActiveRecord::Base.connection.table_exists? model.to_s
-      model_class = model.to_s.camelize.constantize
+    model_class = model.to_s.camelize.constantize
+    if model_class.respond_to?(:table_name) && ActiveRecord::Base.connection.table_exists?(model_class.table_name)
       while model_class.where(attribute.to_sym => valid_rut).any? do valid_rut = self.generate end
+    else
+      puts "not ActiveRecord::Base.connection.table_exists? model.to_s"
     end
 
     valid_rut
@@ -62,10 +64,9 @@ module Run
   end
 
   # Revisa si el run entregado es valido, el run debe incluir el digito verificador
-  def valid_run? run
+  def valid? run
     if run
       run_copy = run.clone
-      # run_copy = run_copy.match(/^(\d+)[^\d*](\d+)[^\d*](\d+)[^\d*](\d|k)|(\d+)[^\d*](\d|k)|(\d+k)|(\d+)$/i).to_s.gsub!(/\.|\-/, '')
       run_copy = run_copy.match(/^(\d+)\.{1}\d{3}\.{1}\d{3}-{1}(\d|k|K)$|^(\d+)\d{6}\-{1}(\d|k|K)|^(\d+)\d{6}(\d|k|K)$/i).to_s
       return false unless run_copy
       run_copy = remove_format(run_copy)

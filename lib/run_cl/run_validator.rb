@@ -3,8 +3,11 @@
 class RunValidator < ActiveModel::Validator
   def validate record
     options[:attributes].each do |attribute|
-      # record.errors[:run] << I18n.t('run.invalid') unless valid_run? record
-      record.errors[attribute.to_sym] << 'no es válido' unless Run.valid_run? record.send(attribute)
+      record.errors[attribute.to_sym] << 'no es válido!!!' unless Run.valid? record.send(attribute)
     end
   end
+
+  private
+  # record.errors[attribute.to_sym] << I18n.t('run.invalid') unless Run.valid? record.send(attribute)
+
 end
