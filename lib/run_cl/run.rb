@@ -39,8 +39,8 @@ module Run
   end
 
   # Generar un run valido segun reglas chilenas
-  def self.generate seed = nil
-    run = (rand * 20000000).round + 5000000 unless seed.presence
+  def self.generate
+    run = (rand * 20000000).round + 5000000
 
     suma = 0
     mul = 2

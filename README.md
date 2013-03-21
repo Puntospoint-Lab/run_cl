@@ -1,6 +1,6 @@
 # RunCl
 
-TODO: Write a gem description
+Generator, Validator, Formatter/deformatter, for Chilean RUN (Rol Único Nacional)
 
 ## Installation
 
@@ -22,6 +22,47 @@ At your model:
 
     include RunCl::ActAsRun
     has_run_cl :rut
+
+If you are using factorygirl put this in your factory:
+
+    FactoryGirl.define do
+      factory :user do
+        rut Run.for(:user, :rut)
+        ....
+      end
+    end
+
+    Where 'rut' is the name of the column that stores the run.
+
+
+If you want to check a rut:
+
+    Run.valid? '11.111.111-1'
+
+Example of valid formats are:
+
+    11.111.111-1
+    11111111-1
+    111111111
+
+    13.601.658-k
+    13601658-k
+    13601658k
+
+If you need to generate a valid run:
+
+    Run.generate
+
+
+If you need to format a run:
+
+    Run.format('111111111')
+      ====>>  11.111.111-1
+
+If you need to remove a run format:
+
+    Run.remove_format('11.111.111-1')
+      ====>>  111111111
 
 ## Contributing
 
