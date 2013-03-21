@@ -23,6 +23,8 @@ At your model:
     include RunCl::ActAsRun
     has_run_cl :rut
 
+    Where 'rut' is the name of the column that stores the run.
+
 If you are using factorygirl put this in your factory:
 
     FactoryGirl.define do
@@ -38,6 +40,10 @@ If you are using factorygirl put this in your factory:
 If you want to check a rut:
 
     Run.valid? '11.111.111-1'
+      ====>>  true
+
+    Run.valid? '100000000'
+      ====>>  false
 
 Example of valid formats are:
 
@@ -48,6 +54,10 @@ Example of valid formats are:
     13.601.658-k
     13601658-k
     13601658k
+
+    13.601.658-K
+    13601658-K
+    13601658K
 
 If you need to generate a valid run:
 
