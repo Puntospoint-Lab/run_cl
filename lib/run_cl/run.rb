@@ -3,6 +3,7 @@ module Run
 
   # Formatea un run
   def self.format run
+    return nil if run.nil?
     pos = 0
     run.reverse
     reverse = ""
@@ -21,6 +22,7 @@ module Run
 
   # Quita el formato de un run
   def self.remove_format run
+    return nil if run.nil?
     run.gsub("-", "").gsub(".", "")
   end
 
