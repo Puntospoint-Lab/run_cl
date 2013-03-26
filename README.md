@@ -29,7 +29,7 @@ If you are using factorygirl put this in your factory:
 
     FactoryGirl.define do
       factory :user do
-        rut Run.for(:user, :rut)
+        sequence(:rut) { Run.for(:user, :rut) }
         ....
       end
     end
