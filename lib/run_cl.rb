@@ -26,7 +26,7 @@ module RunCl
         before_save "make_#{name}_format!"
 
         define_method "make_#{name}_format!" do
-          self.send("#{name}=", Rut.remove_format(self.send("#{name}")) )
+          self.send("#{name}=", Run.remove_format(self.send("#{name}")) )
         end
       end
     end
