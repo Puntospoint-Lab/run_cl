@@ -21,6 +21,7 @@ Or install it yourself as:
 At your model:
 
     include RunCl::ActAsRun
+    validates  :rut, presence: true, uniqueness: true
     has_run_cl :rut
 
     Where 'rut' is the name of the column that stores the RUN.
