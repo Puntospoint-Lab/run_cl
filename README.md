@@ -76,7 +76,7 @@ If you need to remove a RUN format:
 
 ## Assumptions
 
-    You are saving the RUN as a text
+    You are saving the RUN as a string
 
 ## Contributing
 
