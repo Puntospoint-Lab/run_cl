@@ -79,6 +79,10 @@ If you need to remove a RUN format:
 
     You are saving the RUN as a string
 
+## Notes
+
+    RunCl uses [semantic versioning](http://semver.org/).
+
 ## Contributing
 
 1. Fork it

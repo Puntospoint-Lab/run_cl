@@ -16,11 +16,19 @@ module RunCl
       include InstanceMethods
       def has_run_cl(name, options = {})
         if not options[:run].presence or options[:run]
-          validates name, run: true
+          if options[:on].presence
+            validates name, run: true, on: options[:on]
+          else
+            validates name, run: true
+          end
         end
 
         if not options[:uniq_run].presence or options[:uniq_run]
-          validates name, uniq_run: true
+          if options[:on].presence
+            validates name, uniq_run: true, on: options[:on]
+          else
+            validates name, uniq_run: true
+          end
         end
 
         before_save "make_#{name}_format!"
