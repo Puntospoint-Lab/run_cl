@@ -26,6 +26,17 @@ At your model:
 
     Where 'rut' is the name of the column that stores the RUN.
 
+    By default has_run_cl add two validations, run format and run uniqueness, if you want to skip this validations you will do:
+        has_run_cl :rut, run: false
+
+        or
+
+        has_run_cl :rut, uniq_run: false
+
+        or
+
+        has_run_cl :rut, run: false, uniq_run: false
+
 If you are using factorygirl put this in your factory:
 
     FactoryGirl.define do
