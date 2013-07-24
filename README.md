@@ -27,6 +27,7 @@ At your model:
     Where 'rut' is the name of the column that stores the RUN.
 
 By default has_run_cl performs two validations, *run format* and *run uniqueness*, if you want to skip these validations do:
+
     has_run_cl :rut, run: false # skip format validation
 
 or
