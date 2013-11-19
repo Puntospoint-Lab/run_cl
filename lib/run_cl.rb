@@ -9,11 +9,11 @@ module RunCl
   module ActAsRun
     extend ActiveSupport::Concern
 
-    module InstanceMethods
-    end
+    # module InstanceMethods
+    # end
 
     module ClassMethods
-      include InstanceMethods
+      # include InstanceMethods
       def has_run_cl(name, options = {})
         if not options[:run].presence or options[:run]
           if options[:on].presence
@@ -31,7 +31,7 @@ module RunCl
           end
         end
 
-        before_save "make_#{name}_format!"
+        before_validation "make_#{name}_format!"
 
         define_method "make_#{name}_format!" do
           self.send("#{name}=", Run.remove_format(self.send("#{name}")) )
