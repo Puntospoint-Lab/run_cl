@@ -15,16 +15,16 @@ module RunCl
     module ClassMethods
       # include InstanceMethods
       def has_run_cl(name, options = {})
-        if not options[:run].presence or options[:run]
-          if options[:on].presence
+        if options[:run].nil? or options[:run]
+          if options[:on].present?
             validates name, run: true, on: options[:on]
           else
             validates name, run: true
           end
         end
 
-        if not options[:uniq_run].presence or options[:uniq_run]
-          if options[:on].presence
+        if options[:uniq_run].nil? or options[:uniq_run]
+          if options[:on].present?
             validates name, uniq_run: true, on: options[:on]
           else
             validates name, uniq_run: true
