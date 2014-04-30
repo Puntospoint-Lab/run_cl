@@ -20,19 +20,13 @@ module RunCl
         skip_db_format_clear = options.delete(:skip_db_format_clear)
 
         if run.nil? or run
-          if options.keys.any?
-            validates name, run: true, options
-          else
-            validates name, run: true
-          end
+          validates name, options.merge({run: true})
         end
 
-        if uniq_run.nil? or uniq_run
-          if options.keys.any?
-            validates name, uniq_run: true, options
-          else
-            validates name, uniq_run: true
-          end
+        if uniq_run.class == Hash and uniq_run.keys.any?
+          validates name, uniq_run: uniq_run
+        elsif uniq_run.nil? or uniq_run == true
+          validates name, uniq_run: true
         end
 
         if skip_db_format_clear.nil? or skip_db_format_clear == false

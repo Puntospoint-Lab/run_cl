@@ -8,6 +8,6 @@ class RunValidator < ActiveModel::Validator
   end
 
   private
+  # TODO - locales
   # record.errors[attribute.to_sym] << I18n.t('run.invalid') unless Run.valid? record.send(attribute)
-
 end
