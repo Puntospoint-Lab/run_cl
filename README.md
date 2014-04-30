@@ -89,14 +89,14 @@ If you need to remove a RUN format:
 
 ## Assumptions
 
-    You are saving the RUN as a string, and that is keeping raw (without dots and dashes).
-    If you prefer storing that value which is entered, you can skip cleaning format for database:
+You are saving the RUN as a string, and that is keeping raw (without dots and dashes).
+If you prefer storing that value which is entered, you can skip cleaning format for database:
 
     has_run_cl :rut, skip_db_format_clear: true
 
 ## Notes
 
-    RunCl uses [semantic versioning](http://semver.org/).
+RunCl uses [semantic versioning](http://semver.org/).
 
 ## Contributing
 
