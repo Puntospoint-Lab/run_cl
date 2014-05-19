@@ -24,9 +24,9 @@ module RunCl
         end
 
         if uniq_run.class == Hash and uniq_run.keys.any?
-          validates name, uniq_run: uniq_run
+          validates name, options.merge({uniq_run: uniq_run})
         elsif uniq_run.nil? or uniq_run == true
-          validates name, uniq_run: true
+          validates name, options.merge({uniq_run: true})
         end
 
         if skip_db_format_clear.nil? or skip_db_format_clear == false
