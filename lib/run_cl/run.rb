@@ -2,7 +2,7 @@ module Run
   extend self
 
   # Formatea un run
-  def self.format run
+  def self.format run, digit=false
     return nil if run.nil?
     pos = 0
     run.reverse
@@ -17,13 +17,23 @@ module Run
       end
       pos += 1
     end
-    reverse.reverse
+
+    if digit
+      reverse.reverse[0..-3]
+    else
+      reverse.reverse
+    end
   end
 
   # Quita el formato de un run
-  def self.remove_format run
+  def self.remove_format run, digit=false
     return nil if run.nil?
-    run.gsub("-", "").gsub(".", "")
+
+    if digit
+      run.gsub("-", "").gsub(".", "")[0..-3]
+    else
+      run.gsub("-", "").gsub(".", "")
+    end
   end
 
   # Generar un run valido segun reglas chilenas y que ademas es unico para el modelo entregado

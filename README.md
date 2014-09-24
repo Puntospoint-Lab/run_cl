@@ -82,10 +82,20 @@ If you need to format a RUN:
     Run.format('111111111')
       ====>>  11.111.111-1
 
+, or remove the verifying digit:
+
+    Run.format('111111111', false)
+      ====>>  11.111.111
+
 If you need to remove a RUN format:
 
     Run.remove_format('11.111.111-1')
       ====>>  111111111
+
+, or remove the verifying digit:
+
+    Run.remove_format('11.111.111-1', false)
+      ====>>  11111111
 
 ## Assumptions
 
