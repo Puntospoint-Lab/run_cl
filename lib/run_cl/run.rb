@@ -93,6 +93,7 @@ module Run
   def self.check_run run, digit
     return false if run.empty?
     return false if digit.empty?
+    return false if run.length > 8 || run.length < 7
 
     factor = 2
     suma   = 0
