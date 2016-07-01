@@ -79,7 +79,7 @@ module Run
   def valid? run
     if run
       run_copy = run.clone
-      run_copy = run_copy.match(/^(\d+)\.{1}\d{3}\.{1}\d{3}-{1}(\d|k|K)$|^(\d+)\d{6}\-{1}(\d|k|K)|^(\d+)\d{6}(\d|k|K)$/i).to_s
+      run_copy = run_copy.match(/^(\d{1,3})\.{1}\d{3}\.{1}\d{3}-{1}(\d|k|K)$|^\d{7,9}\-{1}(\d|k|K)|^\d{7,9}(\d|k|K)$/i).to_s
       return false unless run_copy
       run_copy = remove_format(run_copy)
       check_run run_copy.chop, run_copy.last

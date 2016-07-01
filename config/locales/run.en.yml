@@ -1,0 +1,5 @@
+en:
+  errors:
+    messages:
+      run: must be a valid rut
+      uniq_run: must be a unique rut

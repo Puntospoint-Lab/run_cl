@@ -1,5 +1,3 @@
-# encoding: utf-8
-
 class UniqRunValidator < ActiveModel::EachValidator
   def validate_each(record, attribute, value)
     run = Run.remove_format value
@@ -15,9 +13,6 @@ class UniqRunValidator < ActiveModel::EachValidator
       matchers = matchers.where(options[:scope] => record.send(options[:scope]))
     end
 
-    record.errors[attribute.to_sym] << (options[:message] || 'ya está en uso') if matchers.any?
+    record.errors[attribute.to_sym] << (options[:message] || I18n.t(:uniq_run, scope: [:errors, :messages])) if matchers.any?
   end
-
-  # TODO - locales
-  # record.errors[attribute.to_sym] << I18n.t('run.in_use') unless Run.valid? record.send(attribute)
 end

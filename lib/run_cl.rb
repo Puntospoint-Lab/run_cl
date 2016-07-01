@@ -5,7 +5,8 @@ require 'run_cl/uniq_run_validator'
 
 
 module RunCl
-
+  class Engine < ::Rails::Engine
+  end
   module ActAsRun
     extend ActiveSupport::Concern
 
