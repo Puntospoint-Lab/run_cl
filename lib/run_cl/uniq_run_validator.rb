@@ -13,6 +13,6 @@ class UniqRunValidator < ActiveModel::EachValidator
       matchers = matchers.where(options[:scope] => record.send(options[:scope]))
     end
 
-    record.errors[attribute.to_sym] << (options[:message] || I18n.t(:run, scope: [:errors, :messages])) if matchers.any?
+    record.errors[attribute.to_sym] << (options[:message] || I18n.t(:uniq_run, scope: [:errors, :messages])) if matchers.any?
   end
 end
