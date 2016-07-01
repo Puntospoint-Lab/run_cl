@@ -97,6 +97,23 @@ If you need to remove a RUN format:
     Run.remove_format('11.111.111-1', false)
       ====>>  11111111
 
+## Client side validation
+This gem comes with client side validation support using the gem [client_side_validations](https://github.com/DavyJonesLocker/client_side_validations)
+
+To enable, add the following javascript to your manifest:
+
+    //= clientsidevalidation.run
+
+## Client side formatting
+To automaticaly format run inputs, first add the following javascript to your manifest:
+
+    //= run-formatter
+
+Then, add the "run" class to your inputs, For example, if you are using [simple_form](https://github.com/plataformatec/simple_form) gem:
+
+    = f.input :run, input_html: {class: "rut"}
+    = f.input_field, class: "rut"
+
 ## Assumptions
 
 You are saving the RUN as a string, and that is keeping raw (without dots and dashes).
