@@ -31,7 +31,7 @@ $ ->
 
     sRut.toUpperCase()
 
-  $('.rut').on 'blur', (event) ->
+  $('body').on 'blur', '.rut', (event) ->
     event.target.value = format_run(event.target.value)
 
   window.unformat_run = (value) ->
@@ -43,7 +43,7 @@ $ ->
 
     sRut.toUpperCase()
 
-  $('.rut').on 'focus', (event) ->
+  $('body').on 'focus', '.rut', (event) ->
     event.target.value = unformat_run(event.target.value)
 
   $('.rut').trigger('blur')
