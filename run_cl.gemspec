@@ -21,5 +21,6 @@ Gem::Specification.new do |gem|
   
   gem.add_development_dependency 'rspec-rails', '~> 3.4.0'
   gem.add_development_dependency 'database_cleaner', '~> 1.5.3'
-  gem.add_development_dependency "sqlite3"
+  gem.add_development_dependency 'rspec-collection_matchers', '~> 1.1.2'
+  gem.add_development_dependency 'sqlite3'
 end
