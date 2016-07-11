@@ -16,4 +16,10 @@ Gem::Specification.new do |gem|
   gem.executables   = gem.files.grep(%r{^bin/}).map{ |f| File.basename(f) }
   gem.test_files    = gem.files.grep(%r{^(test|spec|features)/})
   gem.require_paths = ["lib"]
+
+  gem.add_dependency "rails", "~> 4.2"
+  
+  gem.add_development_dependency 'rspec-rails', '~> 3.4.0'
+  gem.add_development_dependency 'database_cleaner', '~> 1.5.3'
+  gem.add_development_dependency "sqlite3"
 end
