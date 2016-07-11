@@ -18,3 +18,7 @@ tmp
 
 # Mac finder artifacts
 .DS_Store
+
+# RVM Settings
+.ruby-gemset
+.ruby-version
