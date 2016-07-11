@@ -65,5 +65,23 @@ RSpec.describe Run do
         expect(Run.format("97.861.234-5",true)).to eq("97.861.234")
       end
     end
+    context "when run is nil" do
+      it "returns nil" do
+        expect(Run.format(nil)).to eq(nil)
+      end
+    end
+  end
+
+  describe "::remove_format" do
+    context "when digit is false" do
+      it "removes format correctly" do
+        expect(Run.remove_format("32.457.653-1",false)).to eq("324576531")
+      end
+    end
+    context "when digit is true" do
+      it "removes format correctly" do
+        expect(Run.remove_format("32.457.653-1",true)).to eq("32457653")
+      end
+    end
   end
 end
