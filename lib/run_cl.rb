@@ -31,7 +31,7 @@ module RunCl
         end
 
         if skip_db_format_clear.nil? or skip_db_format_clear == false
-          before_validation "make_#{name}_format!"
+          before_validation :"make_#{name}_format!"
 
           define_method "make_#{name}_format!" do
             self.send("#{name}=", Run.remove_format(self.send("#{name}")) )
