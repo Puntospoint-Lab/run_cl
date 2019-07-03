@@ -18,7 +18,8 @@ module RunCl
       def has_run_cl(name, options = {})
         run                  = options.delete(:run)
         uniq_run             = options.delete(:uniq_run)
-        skip_db_format_clear = options.delete(:skip_db_format_clear)
+        skip_db_format_clear = options.delete(:skip_db_format_clear) || false
+        db_format            = options.delete(:db_format) || false
 
         if run.nil? or run
           validates name, options.merge({run: true})
@@ -30,11 +31,19 @@ module RunCl
           validates name, options.merge({uniq_run: true})
         end
 
-        if skip_db_format_clear.nil? or skip_db_format_clear == false
+        if db_format
           before_validation :"make_#{name}_format!"
 
           define_method "make_#{name}_format!" do
-            self.send("#{name}=", Run.remove_format(self.send("#{name}")) )
+            self.send("#{name}=", Run.format(self.send("#{name}")))
+          end
+        else
+          if skip_db_format_clear.nil? or skip_db_format_clear == false
+            before_validation :"remove_#{name}_format!"
+
+            define_method "remove_#{name}_format!" do
+              self.send("#{name}=", Run.remove_format(self.send("#{name}")))
+            end
           end
         end
       end
