@@ -30,7 +30,7 @@ module Run
     return nil if run.nil?
 
     if digit
-      run.gsub("-", "").gsub(".", "")[0..-3]
+      run.gsub("-", "").gsub(".", "")[0..-2]
     else
       run.gsub("-", "").gsub(".", "")
     end
@@ -82,7 +82,7 @@ module Run
       run_copy = run_copy.match(/^(\d{1,3})\.{1}\d{3}\.{1}\d{3}-{1}(\d|k|K)$|^\d{7,9}\-{1}(\d|k|K)$|^\d{7,9}(\d|k|K)$/i).to_s
       return false unless run_copy
       run_copy = remove_format(run_copy)
-      check_run run_copy.chop, run_copy.last
+      check_run run_copy.chop, run_copy[-1]
     else
       false
     end
