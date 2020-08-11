@@ -2,7 +2,7 @@ module Run
   extend self
 
   # Formatea un run
-  def self.format run, digit=false
+  def self.format run, digit: true, dots: true
     return nil if run.nil?
     pos = 0
     run.reverse
@@ -12,27 +12,27 @@ module Run
       if index == 0
         reverse += '-'
       elsif (pos == 3)
-        reverse += "."
+        reverse += "." if dots
         pos = 0
       end
       pos += 1
     end
 
     if digit
-      reverse.reverse[0..-3]
-    else
       reverse.reverse
+    else
+      reverse.reverse[0..-3]
     end
   end
 
   # Quita el formato de un run
-  def self.remove_format run, digit=false
+  def self.remove_format run, digit: true
     return nil if run.nil?
 
     if digit
-      run.gsub("-", "").gsub(".", "")[0..-2]
-    else
       run.gsub("-", "").gsub(".", "")
+    else
+      run.gsub("-", "").gsub(".", "")[0..-2]
     end
   end
 
@@ -89,28 +89,28 @@ module Run
   end
 
   private
-  # Revisa si el run y digito entregado es valido
-  def self.check_run run, digit
-    return false if run.empty?
-    return false if digit.empty?
-    return false if run.length > 8 || run.length < 7
+    # Revisa si el run y digito entregado es valido
+    def self.check_run run, digit
+      return false if run.empty?
+      return false if digit.empty?
+      return false if run.length > 8 || run.length < 7
 
-    factor = 2
-    suma   = 0
-    i      = run.length - 1
+      factor = 2
+      suma   = 0
+      i      = run.length - 1
 
-    while i >= 0
-      factor = 2 if factor > 7
-      suma   = suma + ( run[i] ).to_i * factor.to_i
-      factor += 1
-      i      -= 1
+      while i >= 0
+        factor = 2 if factor > 7
+        suma   = suma + ( run[i] ).to_i * factor.to_i
+        factor += 1
+        i      -= 1
+      end
+
+      dv = 11 - ( suma % 11 )
+      dv = 0    if dv == 11
+      dv = "k"  if dv == 10
+
+      return true if dv.to_s == digit.downcase
+      false
     end
-
-    dv = 11 - ( suma % 11 )
-    dv = 0    if dv == 11
-    dv = "k"  if dv == 10
-
-    return true if dv.to_s == digit.downcase
-    false
-  end
 end

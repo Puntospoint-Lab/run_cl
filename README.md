@@ -159,7 +159,7 @@ Run.format('111111111')                     # => 11.111.111-1
 , or remove the verifying digit:
 
 ```ruby
-Run.format('111111111', false)              # => 11.111.111
+Run.format('111111111', digit: false)              # => 11.111.111
 ```
 
 If you need to remove a RUN format:
@@ -171,7 +171,7 @@ Run.remove_format('11.111.111-1')           # => 111111111
 , or remove the verifying digit:
 
 ```ruby
-Run.remove_format('11.111.111-1', false)    # => 11111111
+Run.remove_format('11.111.111-1', digit: false)    # => 11111111
 ```
 
 ## Client side validation
